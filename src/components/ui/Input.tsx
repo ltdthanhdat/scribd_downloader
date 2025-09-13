@@ -4,9 +4,10 @@ interface InputProps {
     placeholder: string;
     value: string;
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+    onKeyDown?: (e: React.KeyboardEvent<HTMLInputElement>) => void;
 }
 
-export function Input({ id, type, placeholder, value, onChange }: InputProps) {
+export function Input({ id, type, placeholder, value, onChange, onKeyDown }: InputProps) {
     return (
         <input
             id={id}
@@ -14,6 +15,7 @@ export function Input({ id, type, placeholder, value, onChange }: InputProps) {
             placeholder={placeholder}
             value={value}
             onChange={onChange}
+            onKeyDown={onKeyDown}
         />
     );
 }

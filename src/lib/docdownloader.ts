@@ -34,13 +34,13 @@ export const processDocDownloader = async (url: string): Promise<DocDownloaderRe
             throw new Error(`DocDownloader API returned ${response.status}, expected 307 redirect`);
         }
 
-        // Lấy location header từ redirect
+        // Get location header from redirect
         const location = response.headers.get('location');
         if (!location) {
-            throw new Error('Không tìm thấy location header trong redirect');
+            throw new Error('Location header not found in redirect');
         }
 
-        // Thay "download" thành "get" để tạo download URL
+        // Replace "download" with "get" to create download URL
         const downloadUrl = location.replace('/download/', '/get/');
 
         return {
@@ -53,7 +53,7 @@ export const processDocDownloader = async (url: string): Promise<DocDownloaderRe
         console.error('DocDownloader error:', error);
         return {
             success: false,
-            error: error instanceof Error ? error.message : 'Lỗi không xác định'
+            error: error instanceof Error ? error.message : 'Unknown error'
         };
     }
 };

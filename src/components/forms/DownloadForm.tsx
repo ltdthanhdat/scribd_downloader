@@ -9,16 +9,23 @@ import { DEFAULT_URL, BUTTON_TEXT } from '@/lib/constants';
 export function DownloadForm() {
     const { url, status, isLoading, setUrl, download } = useDownload(DEFAULT_URL);
 
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        if (e.key === 'Enter' && !isLoading && url.trim()) {
+            download();
+        }
+    };
+
     return (
         <Card>
-            <label htmlFor="fileUrl">Dán link cần tải</label>
+            <label htmlFor="fileUrl">Paste link to download</label>
             <div className="row">
                 <Input
                     id="fileUrl"
                     type="url"
-                    placeholder="https://.../file.pdf"
+                    placeholder="https://www.scribd.com/document/..."
                     value={url}
                     onChange={(e) => setUrl(e.target.value)}
+                    onKeyDown={handleKeyDown}
                 />
                 <Button
                     id="btn"
@@ -29,7 +36,7 @@ export function DownloadForm() {
                 </Button>
             </div>
             {status && (
-                <div className={`status ${status.includes('Lỗi') ? 'error' : 'ok'}`}>
+                <div className={`status ${status.includes('error') ? 'error' : 'ok'}`}>
                     {status}
                 </div>
             )}

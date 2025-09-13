@@ -3,7 +3,7 @@ export function Header() {
         <header className="header">
             <div className="logo">
                 <h1>📚 Scribd Downloader</h1>
-                <p>Tải PDF miễn phí từ Scribd</p>
+                <p>Download PDF for free from Scribd</p>
             </div>
         </header>
     );
