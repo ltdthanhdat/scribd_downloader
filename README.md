@@ -1,2 +1,2 @@
 # Scribd Downloader
-site: scribd-free-downloader.vercel.app
+Publish at: [link](https://scribd-free-downloader.vercel.app/)
