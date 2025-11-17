@@ -1,6 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { processDocDownloader } from '@/lib/docdownloader';
 
+// function to extract filename from Scribd URL
+const extractFilenameFromUrl = (url: string): string => {
+    try {
+        const urlObj = new URL(url);
+        const pathname = urlObj.pathname;
+        const match = pathname.match(/\/document\/\d+\/([^/?]+)/);
+        if (match && match[1]) {
+            return `${match[1]}.pdf`;
+        }
+    } catch (error) {
+        console.error('Error extracting filename:', error);
+    }
+    return 'scribd-document.pdf';
+};
+
 export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const sourceUrl = searchParams.get('url');
@@ -41,7 +56,8 @@ export async function GET(request: NextRequest) {
         }
 
         const contentType = response.headers.get('content-type') || 'application/pdf';
-        const contentDisposition = `attachment; filename="scribd-document.pdf"`;
+        const filename = extractFilenameFromUrl(sourceUrl);
+        const contentDisposition = `attachment; filename="${filename}"`;
 
         // Create ReadableStream from response
         const stream = new ReadableStream({
